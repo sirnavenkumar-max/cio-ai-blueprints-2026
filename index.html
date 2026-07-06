@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIO AI Blueprint Wiki · 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#06080f;--surface:#0a0d18;--card:#0e1120;--card-2:#121526;
+  --border:#1a1f35;--border-2:#222840;
+  --ink:#f0f2fa;--mid:#7b82a0;--muted:#3d4260;
+  --b1:#00c2ff;--b2:#7c6fff;--b3:#ff6b6b;--b4:#00e5a0;
+  --b5:#ffb347;--b6:#ff79c6;--b7:#50fa7b;--b8:#8be9fd;
+  --b1d:rgba(0,194,255,0.08);--b2d:rgba(124,111,255,0.08);
+  --b3d:rgba(255,107,107,0.08);--b4d:rgba(0,229,160,0.08);
+  --b5d:rgba(255,179,71,0.08);--b6d:rgba(255,121,198,0.08);
+  --b7d:rgba(80,250,123,0.08);--b8d:rgba(139,233,253,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--void);color:var(--ink);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+/* MASTHEAD */
+.masthead{padding:64px 48px 48px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.masthead-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 10% 50%,rgba(0,194,255,0.06) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 85% 30%,rgba(124,111,255,0.05) 0%,transparent 70%);pointer-events:none}
+.masthead-content{position:relative;max-width:900px}
+.eyebrow{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--b1);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--b1)}
+.masthead h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;margin-bottom:20px}
+.masthead h1 em{font-style:normal;color:var(--b1)}
+.masthead-sub{font-size:16px;font-weight:300;color:var(--mid);max-width:600px;line-height:1.75;margin-bottom:28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border-radius:20px;border:1px solid var(--border-2);color:var(--mid);background:var(--surface)}
+.pill.live{border-color:var(--b1);color:var(--b1);background:var(--b1d)}
+
+/* NAV */
+.nav-strip{display:flex;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto}
+.nav-btn{flex:1;min-width:140px;padding:13px 16px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;text-align:center;transition:color .15s,border-color .15s}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn[data-p="s"].active{color:var(--b1);border-bottom-color:var(--b1)}
+.nav-btn[data-p="g"].active{color:var(--b2);border-bottom-color:var(--b2)}
+.nav-btn[data-p="a"].active{color:var(--b3);border-bottom-color:var(--b3)}
+.nav-btn[data-p="i"].active{color:var(--b4);border-bottom-color:var(--b4)}
+.nav-btn[data-p="o"].active{color:var(--b5);border-bottom-color:var(--b5)}
+.nav-btn[data-p="f"].active{color:var(--b6);border-bottom-color:var(--b6)}
+.nav-btn[data-p="t"].active{color:var(--b7);border-bottom-color:var(--b7)}
+.nav-btn[data-p="r"].active{color:var(--b8);border-bottom-color:var(--b8)}
+
+/* PANELS */
+.panel{display:none}.panel.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 32px}
+.section{padding:48px 0 0}.section:last-child{padding-bottom:64px}
+.s-label{font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:6px}
+.s-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:20px;line-height:1.2}
+.s-intro{font-size:14px;color:var(--mid);max-width:700px;line-height:1.8;margin-bottom:32px}
+
+/* CARDS */
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:32px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;transition:background .15s,border-color .15s}
+.card:hover{background:var(--card-2);border-color:var(--border-2)}
+.card-icon{font-size:22px;margin-bottom:12px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px}
+.card p{font-size:12px;color:var(--mid);line-height:1.7}
+.card ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.card li{font-size:12px;color:var(--mid);padding-left:14px;position:relative;line-height:1.55}
+.card li::before{content:'›';position:absolute;left:0;font-size:13px}
+.card li strong{color:var(--ink);font-weight:600}
+
+/* STATS */
+.stats{display:flex;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.stat{flex:1;background:var(--card);padding:18px 16px;text-align:center;min-width:110px}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;line-height:1;margin-bottom:5px}
+.stat-lbl{font-size:11px;color:var(--mid);line-height:1.4}
+
+/* TABLE */
+.bp-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.bp-table th{background:var(--surface);color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:11px 16px;text-align:left}
+.bp-table td{padding:12px 16px;font-size:12px;color:var(--mid);border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+.bp-table tr:last-child td{border-bottom:none}
+.bp-table tr:hover td{background:var(--card-2)}
+.td-h{font-weight:600;color:var(--ink);display:block;margin-bottom:2px}
+
+/* CALLOUT */
+.callout{border-radius:10px;padding:20px 24px;margin-bottom:32px}
+.callout-head{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.callout p{font-size:13px;line-height:1.75;margin-bottom:8px}
+.callout p:last-child{margin-bottom:0}
+.callout strong{font-weight:600}
+
+/* MATRIX */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.mx-cell{background:var(--card);padding:20px 22px}
+.mx-cell h4{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;margin-bottom:10px}
+.mx-cell ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.mx-cell li{font-size:12px;color:var(--mid);padding-left:14px;position:relative;line-height:1.5}
+.mx-cell li::before{content:'›';position:absolute;left:0}
+
+/* FLOW */
+.flow{display:flex;align-items:center;overflow-x:auto;margin-bottom:32px;padding-bottom:8px;gap:0}
+.fn{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;text-align:center;min-width:110px}
+.fn-icon{font-size:18px;margin-bottom:4px}
+.fn-label{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:var(--ink)}
+.fn-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.fa{color:var(--muted);font-size:18px;padding:0 8px;flex-shrink:0}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.cl-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.cl-item input[type=checkbox]{margin-top:2px;flex-shrink:0;width:15px;height:15px}
+.cl-item label{font-size:12px;color:var(--mid);line-height:1.6;cursor:pointer}
+.cl-item label strong{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+
+/* RISK TIERS */
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.risk-cell{background:var(--card);padding:18px 20px}
+.risk-tier{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px}
+.risk-cell h4{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;margin-bottom:6px}
+.risk-cell p{font-size:12px;color:var(--mid);line-height:1.6;margin-bottom:8px}
+.risk-cell ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.risk-cell li{font-size:11px;color:var(--mid);padding-left:12px;position:relative}
+.risk-cell li::before{content:'·';position:absolute;left:0}
+
+/* DIVIDER */
+hr.div{border:none;border-top:1px solid var(--border);margin:40px 0}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:24px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted)}
+.footer strong{color:var(--mid)}
+
+@media(max-width:640px){
+  .masthead{padding:48px 20px 36px}
+  .wrap{padding:0 16px}
+  .matrix{grid-template-columns:1fr}
+  .stats{flex-wrap:wrap}
+  .footer{flex-direction:column;text-align:center;padding:20px}
+  .nav-strip .nav-btn{min-width:120px}
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-bg"></div>
+  <div class="masthead-content">
+    <div class="eyebrow">CIO AI Blueprint Wiki · July 2026</div>
+    <h1>Eight Blueprints for the<br><em>AI-Era CIO</em></h1>
+    <p class="masthead-sub">A practitioner-grade reference covering AI strategy, governance, assurance, implementation, operating model, investment, talent, and risk. Built for CIOs moving from AI experimentation to enterprise-grade, board-defensible deployment.</p>
+    <div class="pills">
+      <span class="pill live">AI Act 2026 · Enforced</span>
+      <span class="pill live">ISO/IEC 42001 · Certifiable</span>
+      <span class="pill">NIST AI RMF</span>
+      <span class="pill">Forrester · IDC · Gartner 2026</span>
+      <span class="pill">Agentic AI</span>
+      <span class="pill">10-20-70 Rule</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-strip">
+  <button class="nav-btn active" data-p="s">01 · Strategy</button>
+  <button class="nav-btn" data-p="g">02 · Governance</button>
+  <button class="nav-btn" data-p="a">03 · Assurance</button>
+  <button class="nav-btn" data-p="i">04 · Implementation</button>
+  <button class="nav-btn" data-p="o">05 · Operating Model</button>
+  <button class="nav-btn" data-p="f">06 · Investment</button>
+  <button class="nav-btn" data-p="t">07 · Talent</button>
+  <button class="nav-btn" data-p="r">08 · Risk & Regulatory</button>
+</div>
+
+<!-- ═══════════════════════════════════
+     01 · AI STRATEGY
+═══════════════════════════════════ -->
+<div class="panel active" id="p-s">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Blueprint 01</div>
+    <div class="s-title">AI Strategy Blueprint</div>
+    <p class="s-intro">The enterprise AI strategy that wins in 2026 is execution-first — not vision-first. <cite index="4-1">The hard part was never getting a demo to work. The hard part was making it repeatable, governed, and measurable across the business.</cite> The CIO's role is to architect that transition from experimentation to durable enterprise capability.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">The Imperative</div>
+    <div class="s-title">Why strategy can't wait</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">80%</div><div class="stat-lbl">AI projects fail — twice the rate of traditional IT (Ethyca 2026)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">70%</div><div class="stat-lbl">The 10-20-70 rule: only 30% is tech — 70% is people and process</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">$135M</div><div class="stat-lbl">Annual cost of AI inaction for a 10,000-person organisation (Iternal)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">33%</div><div class="stat-lbl">Orgs still stuck in experimental pilot phase in 2026 (IDC)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b1)">50%</div><div class="stat-lbl">Higher revenue for AI leaders vs laggards (Iternal AI Strategy Guide)</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">The 10-20-70 Rule</div>
+    <div class="s-title">Where AI strategy actually lives</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">🧮</div>
+        <h3>10% — Algorithms & Models</h3>
+        <p>Model selection, fine-tuning, and AI capability decisions. The part most organisations obsess over. The smallest determinant of success.</p>
+        <ul>
+          <li>Build vs buy vs assemble — avoid "one vendor for everything" thinking</li>
+          <li>Model providers, orchestration, data connectors, evaluation, observability as distinct choice points</li>
+          <li>Agentic AI readiness: multi-step action systems are the 2026 frontier</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🏗️</div>
+        <h3>20% — Infrastructure & Data</h3>
+        <p><cite index="2-1">Data capabilities determine AI outcomes more than model sophistication. AI-ready data platforms combined with mature data management ensure trustworthy, repeatable AI performance.</cite></p>
+        <ul>
+          <li>Knowledge graphs, vector databases, feature stores, elastic compute</li>
+          <li>Data observability, quality monitoring, metadata and lineage, access controls</li>
+          <li>On-premises vs cloud: on-prem inference costs 88% less at scale (Iternal)</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">👥</div>
+        <h3>70% — People & Process</h3>
+        <p>The dominant determinant of AI success. Adoption, change management, workflow redesign, skill development. The part most organisations underinvest in.</p>
+        <ul>
+          <li>Every employee becomes an AI manager as agents scale</li>
+          <li>Adoption treated as product management, not one-time rollout</li>
+          <li>AI literacy mandatory — EU AI Act Article 4 requires it for all staff</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Portfolio Approach</div>
+    <div class="s-title">From isolated pilots to managed AI portfolio</div>
+    <p class="s-intro"><cite index="4-1">A portfolio mindset reduces randomness. It also makes AI easier to govern because intake, scoring, and approvals become repeatable.</cite> Score value and feasibility together — high-value, moderate feasibility often beats low-value, high-feasibility work.</p>
+    <table class="bp-table">
+      <thead><tr><th>Portfolio bucket</th><th>Definition</th><th>Governance gate</th><th>CIO action</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Lighthouse Use Cases</span>High-value, pattern-forming, repeatable</td><td>Measurable outcomes, cross-department applicability, governance-ready</td><td>Executive sponsor + outcome hypothesis required</td><td>Prioritise ruthlessly — these set the pattern for everything that follows</td></tr>
+        <tr><td><span class="td-h">Foundational Enablers</span>Data, platform, skills infrastructure</td><td>Investments that unlock future AI capability — not direct AI features</td><td>Architecture review + multi-PI funding commitment</td><td>Never cut enablers to fund more pilots — they are the multiplier</td></tr>
+        <tr><td><span class="td-h">Productivity Tools</span>Copilots, assistants, automation</td><td>Individual and team productivity — measurable efficiency gains</td><td>Shadow AI audit + approved tooling list</td><td>Govern adoption — channel shadow AI, don't ban it</td></tr>
+        <tr><td><span class="td-h">Experimental Bets</span>Time-boxed exploration and research</td><td>Novel AI approaches, market experiments, new model evaluation</td><td>Time-box + kill criteria defined upfront and honoured</td><td>Hard kill criteria — pilot purgatory is the enemy of portfolio discipline</td></tr>
+        <tr><td><span class="td-h">Agentic AI</span>Autonomous multi-step workflows</td><td><cite index="10-1">AI agents that don't just respond but take multi-step actions — read PDFs, validate data, call tools, update records, route to humans</cite></td><td>Human-in-the-loop design required before deployment</td><td>2026 opportunity — but still requires robust testing before enterprise release</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Strategic Roadmap</div>
+    <div class="s-title">Four horizons — from pilot to AI-native</div>
+    <div class="g2">
+      <div class="card">
+        <h3>Horizon 1 · Foundation (Now–6 months)</h3>
+        <ul>
+          <li>Establish AI inventory — what is already deployed, by whom, where</li>
+          <li>Data platform readiness assessment — AI-ready vs AI-blocking architecture</li>
+          <li>Shadow AI audit — channel, don't ban</li>
+          <li>AI Governance Office established with cross-functional mandate</li>
+          <li>Lighthouse use case selection — 3–5 high-value, measurable, pattern-forming</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Horizon 2 · Govern & Scale (6–18 months)</h3>
+        <ul>
+          <li>Governance framework operational — intake, risk tiers, approval, monitoring</li>
+          <li>Lighthouse use cases in production with measured outcomes</li>
+          <li>AI platform (IDP layer) serving teams with golden paths</li>
+          <li>AI literacy program mandatory and in-flow — not classroom</li>
+          <li>Board-level AI risk reporting established</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Horizon 3 · Augment (18–36 months)</h3>
+        <ul>
+          <li>AI embedded across all material business processes</li>
+          <li>Agentic AI in controlled production deployments</li>
+          <li>Human-AI handoff points explicitly designed across workflows</li>
+          <li>ISO/IEC 42001 certification achieved</li>
+          <li>AI ROI reported at portfolio level to Board</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Horizon 4 · AI-Native (36+ months)</h3>
+        <ul>
+          <li>Operating model redesigned around AI-augmented teams</li>
+          <li>Competitive advantage measurable in market terms</li>
+          <li>AI as core infrastructure — as fundamental as cloud</li>
+          <li>Continuous AI strategy review — quarterly portfolio rebalancing</li>
+          <li>AI regulatory posture actively managed across jurisdictions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--b1d);border:1px solid rgba(0,194,255,0.2)">
+      <div class="callout-head" style="color:var(--b1)">🏆 CIO Authority Point</div>
+      <p style="color:rgba(180,230,255,0.85)"><cite index="6-1">"The CIO of 2026 is a hybrid — half operating architect, half risk officer. The technology choices are getting easier, but the business and ethical choices are getting harder. CIOs who only know the tech stack will be reporting to CIOs who know both."</cite> The strategy blueprint is your instrument for being the second kind of CIO.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     02 · AI GOVERNANCE
+═══════════════════════════════════ -->
+<div class="panel" id="p-g">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Blueprint 02</div>
+    <div class="s-title">AI Governance Blueprint</div>
+    <p class="s-intro"><cite index="14-1">AI governance is the operating framework that determines how AI systems are approved, deployed, monitored, and retired inside an enterprise.</cite> Most programs fail because they confuse governance with policy. A PDF is not a control. Governance only works when it reaches the infrastructure where data flows and decisions are made.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Governance Architecture</div>
+    <div class="s-title">Three-layer governance structure</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b6)">
+        <div class="card-icon">🏛️</div>
+        <h3>Board & Executive Layer</h3>
+        <p>Strategic accountability and oversight. Sets risk appetite, approves AI investment strategy, and ensures AI is a standing board agenda item.</p>
+        <ul>
+          <li><strong>54%</strong> of directors say AI is not a standing board agenda item (Diligent 2026) — fix this first</li>
+          <li>Only <strong>8%</strong> of boards rate themselves as having strong AI expertise</li>
+          <li>Board AI Risk Committee: quarterly reporting on AI risk posture</li>
+          <li>CEO and CIO accountable for AI strategy delivery</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">⚖️</div>
+        <h3>AI Governance Office (AGO)</h3>
+        <p><cite index="3-1">Invest in an AI Governance Office to centralise governance, training, ethics, and deployment frameworks — ensuring strong cross-functional alignment among IT, Legal, HR, and Data teams.</cite></p>
+        <ul>
+          <li>Single cross-functional taskforce — not fragmented committees</li>
+          <li>Representatives: Technology, Legal, Compliance, Business Units, Ethics</li>
+          <li>Mandate to act, not just discuss — action-oriented, not a forum</li>
+          <li><strong>Forrester predicts 60%</strong> of Fortune 100 will appoint a Head of AI Governance in 2026</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">⚡</div>
+        <h3>Operational Layer</h3>
+        <p>Embedded governance in delivery teams. Where governance becomes real — intake, approval, monitoring, and response built into how teams actually work.</p>
+        <ul>
+          <li>AI use case intake process — scored, risk-tiered, approved</li>
+          <li>Definition of Done includes ethics check for AI-touching features</li>
+          <li>Model monitoring: drift detection, bias alerts, performance degradation</li>
+          <li>Incident response workflow for AI failures</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Decision Rights</div>
+    <div class="s-title">AI governance decision matrix</div>
+    <table class="bp-table">
+      <thead><tr><th>Decision</th><th>Who decides</th><th>Mechanism</th><th>Cadence</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">AI Risk Appetite</span>What level of AI risk the org accepts</td><td>Board / Audit & Risk Committee</td><td>AI Risk Appetite Statement — annually reviewed</td><td>Annual + triggered by material incident</td></tr>
+        <tr><td><span class="td-h">AI Investment Strategy</span>Portfolio allocation and priorities</td><td>CEO + CIO + CFO</td><td>AI Portfolio review — lighthouse use case selection</td><td>Quarterly</td></tr>
+        <tr><td><span class="td-h">Use Case Approval</span>Individual AI deployment decisions</td><td>AGO — risk-tiered approval path</td><td>Intake form + risk assessment + ethics review</td><td>Per use case — SLA by risk tier</td></tr>
+        <tr><td><span class="td-h">AI Tool Adoption</span>Which AI tools enter the approved list</td><td>CIO + CISO + Legal</td><td>Tool evaluation gate: security, data, ethics, ROI</td><td>Per tool — fast-track for low-risk</td></tr>
+        <tr><td><span class="td-h">Model Retirement</span>When to decommission an AI system</td><td>AI Owner + AGO</td><td>Performance threshold breach or regulatory trigger</td><td>Continuous monitoring → triggered decision</td></tr>
+        <tr><td><span class="td-h">Incident Response</span>AI failure or harmful output</td><td>CISO + Legal + CIO</td><td>AI Incident Response Playbook</td><td>On-event — SLA by severity</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Risk Tiers</div>
+    <div class="s-title">Four AI risk tiers — governing the right things at the right intensity</div>
+    <div class="risk-grid">
+      <div class="risk-cell">
+        <div class="risk-tier" style="color:#ff5555">Tier 1 — Critical</div>
+        <h4>Prohibited or Board-Approved Only</h4>
+        <p>AI that affects fundamental rights, safety, or high-stakes decisions with irreversible consequences.</p>
+        <ul>
+          <li>Autonomous decisions on credit, employment, healthcare without human review</li>
+          <li>Biometric surveillance at scale</li>
+          <li>Social scoring systems</li>
+          <li>EU AI Act: outright prohibition or highest-tier obligations</li>
+        </ul>
+      </div>
+      <div class="risk-cell">
+        <div class="risk-tier" style="color:var(--b5)">Tier 2 — High</div>
+        <h4>AGO Approval + Ethics Review Required</h4>
+        <p>AI that materially affects individuals or organisational decisions with significant consequences.</p>
+        <ul>
+          <li>AI in HR decisions (hiring, promotion, performance)</li>
+          <li>Customer-facing AI with consequential outputs</li>
+          <li>AI in regulated processes (finance, compliance, legal)</li>
+          <li>Requires: bias assessment, explainability, audit trail, human override</li>
+        </ul>
+      </div>
+      <div class="risk-cell">
+        <div class="risk-tier" style="color:var(--b1)">Tier 3 — Medium</div>
+        <h4>Business Unit Approval + Standard Controls</h4>
+        <p>AI that affects operational processes with moderate stakes and reversible decisions.</p>
+        <ul>
+          <li>Internal process automation</li>
+          <li>Predictive analytics for operational decisions</li>
+          <li>AI-assisted content generation with human review</li>
+          <li>Requires: data classification, output review, performance monitoring</li>
+        </ul>
+      </div>
+      <div class="risk-cell">
+        <div class="risk-tier" style="color:var(--b4)">Tier 4 — Low</div>
+        <h4>Team-Level — Approved Tooling Only</h4>
+        <p>AI productivity tools with low consequence outputs and human in the loop by design.</p>
+        <ul>
+          <li>Coding assistants, writing tools, summarisation</li>
+          <li>Internal knowledge search and retrieval</li>
+          <li>Meeting transcription and note-taking</li>
+          <li>Requires: approved tool list, data handling policy acknowledgement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--b2d);border:1px solid rgba(124,111,255,0.2)">
+      <div class="callout-head" style="color:var(--b2)">⚠️ The Governance Trap</div>
+      <p style="color:rgba(200,190,255,0.85)"><cite index="12-1">AI governance will be about much more than regulatory compliance in 2026 — it will be integral to doing good business. Organizations that build governance into how they develop and deploy AI will gain competitive edge.</cite> The trap is treating governance as a compliance burden. The CIO who reframes it as a delivery accelerator — <strong>governance makes approvals predictable and AI repeatable</strong> — will scale faster than those who treat it as a gate.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     03 · AI ASSURANCE
+═══════════════════════════════════ -->
+<div class="panel" id="p-a">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Blueprint 03</div>
+    <div class="s-title">AI Assurance Blueprint</div>
+    <p class="s-intro">AI assurance is not traditional IT testing. AI systems are probabilistic, not deterministic — the same input can produce different outputs, accuracy degrades as data changes, and emergent behaviours appear in production that weren't present in testing. Assurance must be continuous, not a gate.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Why Traditional Testing Fails</div>
+    <div class="s-title">Three characteristics that break conventional QA</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">🎲</div>
+        <h3>Probabilistic Outputs</h3>
+        <p>The same input can produce different outputs on different runs. Pass/fail testing frameworks built for deterministic software cannot validate AI at scale.</p>
+        <ul>
+          <li>Hallucination rate: even high-performing models hallucinate on 20–30% of factual queries without proper grounding</li>
+          <li>Evaluation sets required — not gut feel</li>
+          <li>Statistical sampling across output distributions, not individual test cases</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">📉</div>
+        <h3>Data Dependencies</h3>
+        <p>Accuracy degrades as organisational data changes. A model validated on last year's data may be silently failing on this year's reality. Drift is invisible without continuous monitoring.</p>
+        <ul>
+          <li>Data drift: distribution of input data shifts from training data</li>
+          <li>Concept drift: the relationship between inputs and correct outputs changes</li>
+          <li>Model cards must include data provenance — training cutoff, sources, known gaps</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">🌊</div>
+        <h3>Emergent Behaviour</h3>
+        <p>AI systems exhibit behaviours in production that weren't present in controlled testing — especially as usage scales and edge cases accumulate.</p>
+        <ul>
+          <li>Red-teaming required for high-risk AI before production deployment</li>
+          <li>Adversarial testing: deliberate attempts to cause harmful or incorrect outputs</li>
+          <li>Agentic AI multiplies emergent risk — agents take actions, not just outputs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Assurance Framework</div>
+    <div class="s-title">Full-lifecycle AI assurance — from development to retirement</div>
+    <div class="flow">
+      <div class="fn"><div class="fn-icon">📋</div><div class="fn-label">Use Case</div><div class="fn-sub">Risk assessment</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">📊</div><div class="fn-label">Data Audit</div><div class="fn-sub">Quality & bias</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🧪</div><div class="fn-label">Model Eval</div><div class="fn-sub">Benchmarks</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🔴</div><div class="fn-label">Red Team</div><div class="fn-sub">Adversarial</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">👤</div><div class="fn-label">Human Review</div><div class="fn-sub">Sign-off gate</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🚀</div><div class="fn-label">Deploy</div><div class="fn-sub">Monitored</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">📡</div><div class="fn-label">Continuous</div><div class="fn-sub">Drift & bias</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🔄</div><div class="fn-label">Retire</div><div class="fn-sub">Or retrain</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Key Metrics</div>
+    <div class="s-title">What the CIO dashboard must track for AI assurance</div>
+    <table class="bp-table">
+      <thead><tr><th>Metric</th><th>What it measures</th><th>Target</th><th>Action trigger</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Groundedness Rate</span>How often AI answers are supported by approved sources</td><td>Factual reliability</td><td>&gt;95% for high-risk use cases</td><td>Drop below threshold → pause deployment, investigate data sources</td></tr>
+        <tr><td><span class="td-h">Hallucination Rate</span>% outputs containing factual errors — measured against eval set</td><td>Output accuracy</td><td>&lt;2% for customer-facing</td><td>Exceeds threshold → human review layer mandatory until resolved</td></tr>
+        <tr><td><span class="td-h">Bias Detection Score</span>Disparate impact across demographic groups</td><td>Fairness</td><td>Within regulatory tolerance per use case</td><td>Bias signal → immediate AGO review + potential deployment pause</td></tr>
+        <tr><td><span class="td-h">Data Drift Index</span>Statistical distance between current input distribution and training data</td><td>Model relevance</td><td>Within defined tolerance band</td><td>Exceeds band → retrain trigger or human override requirement</td></tr>
+        <tr><td><span class="td-h">Escalation Rate</span>% of AI decisions routed to human review</td><td>Appropriate uncertainty handling</td><td>Calibrated to use case risk</td><td>Escalation rate falling without quality improvement = model overconfident</td></tr>
+        <tr><td><span class="td-h">Audit Trail Coverage</span>% of AI decisions with full traceable audit log</td><td>Regulatory defensibility</td><td>100% for Tier 1 and 2</td><td>Gap in coverage = immediate remediation. EU AI Act requires this.</td></tr>
+        <tr><td><span class="td-h">AI Incident Count</span>Production AI failures causing harm or requiring correction</td><td>Operational reliability</td><td>Zero Severity 1; trending down</td><td>Any Sev 1 triggers incident review + potential regulatory notification</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="background:var(--b3d);border:1px solid rgba(255,107,107,0.2)">
+      <div class="callout-head" style="color:var(--b3)">🏆 CIO Authority Point</div>
+      <p style="color:rgba(255,190,190,0.85)">The assurance question boards are beginning to ask is not "do we have AI governance?" but <strong>"is it any good?"</strong> A mature assurance program can answer: what share of AI systems have a documented risk assessment, are controls operating as designed, how fast do we detect drift, and what is our audit finding trend? Build the program that can answer these questions before the board asks them.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     04 · AI IMPLEMENTATION
+═══════════════════════════════════ -->
+<div class="panel" id="p-i">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Blueprint 04</div>
+    <div class="s-title">AI Implementation Blueprint</div>
+    <p class="s-intro"><cite index="4-1">In 2026, enterprise AI is shifting toward agentic workflows: systems that don't just respond, but take multi-step actions — read and extract from PDFs, validate data, call internal tools, update records, and route work to humans when needed. That raises the stakes.</cite> Implementation must be architected for this reality, not the chatbot era.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Implementation Model</div>
+    <div class="s-title">Build · Buy · Assemble — the 2026 framework</div>
+    <div class="matrix">
+      <div class="mx-cell">
+        <h4 style="color:var(--b4)">Build</h4>
+        <ul>
+          <li>Custom models fine-tuned on proprietary data — competitive differentiation</li>
+          <li>Internal AI platforms and tooling unique to your domain</li>
+          <li>When: unique data asset + clear competitive advantage + budget for MLOps</li>
+          <li>Risk: highest cost, longest time-to-value, requires specialist talent</li>
+          <li>Rule: if a vendor can do it at 80% quality for 20% of the cost, buy</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b1)">Buy</h4>
+        <ul>
+          <li>SaaS AI products, embedded AI in existing enterprise software</li>
+          <li>Foundation model APIs (OpenAI, Anthropic, Google, etc.)</li>
+          <li>When: commodity capability, fast time-to-value, no differentiation needed</li>
+          <li>Risk: vendor lock-in, data sovereignty, model changes outside your control</li>
+          <li>Rule: always negotiate data handling terms before signing</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b6)">Assemble</h4>
+        <ul>
+          <li>Orchestration layer connecting multiple models, tools, data sources</li>
+          <li>RAG (Retrieval-Augmented Generation) on proprietary knowledge</li>
+          <li>When: custom behaviour required, multiple capability sources needed</li>
+          <li>Risk: integration complexity, evaluation burden, observability challenges</li>
+          <li>Rule: invest in evaluation infrastructure before scaling assembled systems</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b5)">Agentic (Emerging)</h4>
+        <ul>
+          <li>Autonomous agents executing multi-step tasks across systems</li>
+          <li>Agent orchestration: A2A protocol, Model Context Protocol (MCP)</li>
+          <li>When: repetitive multi-step processes with clear success criteria</li>
+          <li>Risk: highest — agents act, not just output. Requires explicit human-in-loop design</li>
+          <li>Rule: never deploy agentic AI to Tier 1 use cases without graduated autonomy framework</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Implementation Checklist</div>
+    <div class="s-title">From use case selection to production — the CIO gate review</div>
+    <div class="checklist">
+      <div class="cl-item"><input type="checkbox" id="i1"><label for="i1"><strong>Use case tied to measurable business outcome</strong>If it can't tie to a baseline metric in one of these buckets — revenue growth, cost reduction, risk reduction, employee productivity — it's not ready for the portfolio. "AI" is not a business outcome.</label></div>
+      <div class="cl-item"><input type="checkbox" id="i2"><label for="i2"><strong>Data readiness confirmed</strong>What data does this use case require? Is it available, clean, governed, and legally usable for this purpose? 95% of GenAI pilots fail when domain expertise and data quality are not integrated (Fluid Topics 2026).</label></div>
+      <div class="cl-item"><input type="checkbox" id="i3"><label for="i3"><strong>Risk tier assigned and governance path confirmed</strong>Every AI deployment enters with a risk tier. The approval path, required controls, and monitoring requirements are determined by the tier — not by the enthusiasm of the sponsor.</label></div>
+      <div class="cl-item"><input type="checkbox" id="i4"><label for="i4"><strong>Human-AI handoff points explicitly designed</strong>Where does AI hand to human? What triggers human judgment? What does "meaningful review" look like — not rubber-stamping? This must be documented before deployment, not discovered in production.</label></div>
+      <div class="cl-item"><input type="checkbox" id="i5"><label for="i5"><strong>Evaluation infrastructure in place</strong>How will you know if the model is performing? Groundedness rate, hallucination rate, bias score, drift index — all require evaluation sets and monitoring infrastructure. Build before deploy.</label></div>
+      <div class="cl-item"><input type="checkbox" id="i6"><label for="i6"><strong>Audit trail and explainability documented</strong>Can you trace what data entered the system, what decision was made, and why? For Tier 1 and Tier 2 systems this is a regulatory requirement. For all systems it is board defensibility.</label></div>
+      <div class="cl-item"><input type="checkbox" id="i7"><label for="i7"><strong>Kill criteria defined — and honoured</strong>What performance threshold, incident count, or regulatory signal triggers retirement or rollback? Define it before launch. Pilot purgatory — AI that continues running because nobody will pull the plug — is a governance failure.</label></div>
+      <div class="cl-item"><input type="checkbox" id="i8"><label for="i8"><strong>Change management and adoption planned</strong>Who needs to change how they work? What training is required? Who are the AI Champions in each affected team? Adoption is a product management problem, not a communications exercise.</label></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     05 · OPERATING MODEL
+═══════════════════════════════════ -->
+<div class="panel" id="p-o">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Blueprint 05</div>
+    <div class="s-title">AI Operating Model Blueprint</div>
+    <p class="s-intro">The operating model is how the organisation actually runs AI day-to-day — roles, responsibilities, human-AI handoff design, and the structural difference between an AI-enabled organisation and one that has bought tools. Most AI strategies fail not on technology but on operating model design.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Key Roles</div>
+    <div class="s-title">The AI operating model role map</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🎯</div>
+        <h3>AI Value Architect</h3>
+        <p>Guides the organisation from AI outputs to measurable business outcomes. Navigates cost, ethics, legal, and risk. The new role from AI-Native SAFe — increasingly standard in 2026.</p>
+        <ul>
+          <li>Owns the AI outcome hypothesis and ROI validation</li>
+          <li>First-line ethics and risk gateway — embedded in delivery, not delegated to Legal</li>
+          <li>Reports to CIO; advises Business Unit leaders</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🤖</div>
+        <h3>AI Agent Orchestrator</h3>
+        <p>Manages the fleet of autonomous AI agents — their tasks, escalation paths, performance, and human handoff triggers. A new role with no established career path yet.</p>
+        <ul>
+          <li>Designs human-in-the-loop intervention points</li>
+          <li>Monitors agent behaviour for drift and unexpected actions</li>
+          <li>Owns the agentic AI incident response for their domain</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🛡️</div>
+        <h3>AI Quality Steward</h3>
+        <p>Validates and audits AI outputs continuously. The assurance function embedded in teams — not a central QA team reviewing outputs after the fact.</p>
+        <ul>
+          <li>Maintains evaluation sets and benchmarks for each AI system</li>
+          <li>Monitors groundedness rate, hallucination rate, drift index</li>
+          <li>Triggers retraining or retirement decisions</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">📊</div>
+        <h3>AI Data Steward</h3>
+        <p>Owns data quality, lineage, and governance for AI systems. The most critical and most underestimated role — data problems are the primary cause of AI failure.</p>
+        <ul>
+          <li>Data provenance: what data, from where, for what purpose, with what consent</li>
+          <li>Training data curation and version control</li>
+          <li>Data residency and access controls for AI pipelines</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🏗️</div>
+        <h3>AI Platform Engineer</h3>
+        <p>Builds and maintains the AI infrastructure layer — the internal developer platform capabilities that make AI deployment repeatable and safe across the enterprise.</p>
+        <ul>
+          <li>Golden paths for AI deployment — consistent, governed, self-service</li>
+          <li>MLOps / LLMOps: CI/CD for models and prompts, not just code</li>
+          <li>Inference cost management — FinOps for AI at scale</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🌟</div>
+        <h3>AI Champion (per team)</h3>
+        <p>Peer advocate in each business team. Drives local adoption, surfaces barriers, bridges between the AGO and day-to-day reality. Not a manager — a trusted peer.</p>
+        <ul>
+          <li>First point of contact for team AI questions</li>
+          <li>Surfaces shadow AI use to AGO — channel, not police</li>
+          <li>Feedback loop from teams to AI platform and governance teams</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Human-AI Handoff Design</div>
+    <div class="s-title">The 70-30 model — the operating standard for 2026</div>
+    <p class="s-intro">AI automates 70–90% of the work; humans validate results before final use. Even high-performing models hallucinate on 20–30% of factual queries without proper grounding. The organisations that deploy AI and stop testing experience gradual performance degradation.</p>
+    <table class="bp-table">
+      <thead><tr><th>Workflow type</th><th>AI role</th><th>Human role</th><th>Handoff trigger</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Document Analysis</span>Contracts, filings, reports</td><td>Reviews, extracts, flags key clauses, risk signals</td><td>Verifies and signs off before submission</td><td>Always — no autonomous submission for legal documents</td></tr>
+        <tr><td><span class="td-h">Content Generation</span>Reports, proposals, communications</td><td>Drafts based on structured inputs</td><td>Reviews, edits, approves before distribution</td><td>Always for external content. Internal: risk-based</td></tr>
+        <tr><td><span class="td-h">Data Processing</span>Extraction, classification, enrichment</td><td>Processes at scale, flags anomalies</td><td>Validates samples before downstream use</td><td>Statistical sampling + anomaly alerts</td></tr>
+        <tr><td><span class="td-h">Decision Support</span>Recommendations, predictions, scoring</td><td>Generates recommendation with confidence score and rationale</td><td>Makes final decision — AI informs, human decides</td><td>Low confidence score, high-stakes decision, regulatory trigger</td></tr>
+        <tr><td><span class="td-h">Agentic Execution</span>Multi-step autonomous task</td><td>Executes sequence of actions toward defined goal</td><td>Reviews completed actions, handles escalations</td><td>Uncertainty, irreversible action, policy boundary, time limit</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     06 · AI INVESTMENT
+═══════════════════════════════════ -->
+<div class="panel" id="p-f">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Blueprint 06</div>
+    <div class="s-title">AI Investment Blueprint</div>
+    <p class="s-intro">AI investment governance is where CIO authority meets CFO and Board expectations. Most AI programs fail to demonstrate ROI not because the AI doesn't work but because the wrong things were measured, the wrong investments were made, and nobody defined what success looked like before the money was spent.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Investment Categories</div>
+    <div class="s-title">Four AI budget buckets — funding the right things correctly</div>
+    <div class="g2">
+      <div class="card" style="border-top:2px solid var(--b6)">
+        <div class="card-icon">🚀</div>
+        <h3>AI Use Case Investment</h3>
+        <p>Direct investment in AI capabilities that deliver business outcomes. The primary value bucket — but only sustainable when the foundation exists.</p>
+        <ul>
+          <li>Funded against outcome hypothesis — not feature list</li>
+          <li>Quarterly portfolio review: scale winners, kill underperformers</li>
+          <li>Kill criteria defined before funding approved</li>
+          <li>ROI measured in business metrics, not AI metrics</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🏗️</div>
+        <h3>AI Enabler Investment</h3>
+        <p>Data platform, AI infrastructure, governance tooling, evaluation frameworks. The investment that makes all other AI investment work. Chronically underfunded.</p>
+        <ul>
+          <li>Target: 25–35% of total AI budget</li>
+          <li>Includes MLOps, LLMOps, vector databases, feature stores</li>
+          <li>FinOps integration: AI inference costs tracked before they surprise</li>
+          <li>CIO argument to CFO: enablers are the multiplier, not overhead</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🧪</div>
+        <h3>AI Experimentation Budget</h3>
+        <p>Time-boxed exploration. Produces learning, not necessarily production AI. Governed by hypothesis and time-box, not open-ended spend.</p>
+        <ul>
+          <li>Standard time-box: 6–12 weeks per experiment</li>
+          <li>Success = learning, not just deployment</li>
+          <li>Kill criteria honoured — no political pressure to extend failing pilots</li>
+          <li>Experiment results shared across portfolio — avoid reinventing</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">⚙️</div>
+        <h3>AI Operational Budget</h3>
+        <p>Ongoing costs: model inference, API fees, monitoring tooling, licences. The budget line that surprises organisations who didn't plan for AI at scale.</p>
+        <ul>
+          <li>Inference at scale is expensive — model per-token costs compound fast</li>
+          <li>FinOps standard: cost visibility before deployment, not after invoice</li>
+          <li>On-prem inference: 88% cheaper than cloud equivalent at large scale</li>
+          <li>Track cost-per-successful-task, not just total spend</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Board Language</div>
+    <div class="s-title">Translating AI investment into C-suite and Board language</div>
+    <table class="bp-table">
+      <thead><tr><th>Metric</th><th>What it measures</th><th>How to frame for Board</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Cost of AI Inaction</span>Value transferred to competitors per year of delay</td><td>Strategic urgency</td><td>"Every year of delay at our scale transfers $Xm in productivity value to competitors who are moving. This is measurable and compounding."</td></tr>
+        <tr><td><span class="td-h">Time-to-Value</span>From use case approval to measurable business outcome</td><td>Execution efficiency</td><td>"Our AI program takes X weeks from approval to first measurable outcome. Industry leaders achieve Y. The gap costs us Z per quarter."</td></tr>
+        <tr><td><span class="td-h">Portfolio ROI</span>Business outcome value vs total AI investment</td><td>Investment return</td><td>"Our AI portfolio delivered $Xm in [cost reduction / revenue / risk avoidance] against $Ym investment this quarter — a Z:1 return."</td></tr>
+        <tr><td><span class="td-h">Pilot Conversion Rate</span>% of pilots progressing to production</td><td>Portfolio discipline</td><td>"X% of our AI experiments reach production. Industry average is 12% (IDC). Our governance process is the differentiator."</td></tr>
+        <tr><td><span class="td-h">AI Risk Cost Avoidance</span>Incidents, fines, and remediation prevented by governance</td><td>Risk management value</td><td>"Our governance framework prevented X incidents this year. Equivalent breach/fine exposure was $Ym. Governance ROI is real."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     07 · AI TALENT
+═══════════════════════════════════ -->
+<div class="panel" id="p-t">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Blueprint 07</div>
+    <div class="s-title">AI Talent Blueprint</div>
+    <p class="s-intro">AI talent is the constraint that determines whether AI strategy delivers or stalls. The 10-20-70 rule makes this explicit — 70% of AI success is people and process. The CIO who treats talent as an HR problem rather than a strategic capability question will watch the technology investment underperform.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Market Reality</div>
+    <div class="s-title">2026 AI talent signals</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val" style="color:var(--b7)">56%</div><div class="stat-lbl">Pay premium for advanced AI skills (PwC 2026)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b7)">31%</div><div class="stat-lbl">Individual contributors who believe leaders are AI-knowledgeable (Forrester) — trust gap</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b7)">100%</div><div class="stat-lbl">EU AI Act Article 4: AI literacy required for ALL staff — not just technical</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b7)">70%</div><div class="stat-lbl">CIOs expected to lead responsible AI roadmap creation by 2026 (IDC)</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--b7)">78M</div><div class="stat-lbl">Net new jobs created by AI by 2030 — 170M created, 92M displaced (WEF)</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Talent Strategy</div>
+    <div class="s-title">Build · Buy · Borrow — calibrated for AI</div>
+    <div class="matrix">
+      <div class="mx-cell">
+        <h4 style="color:var(--b7)">BUILD — Internal Upskilling</h4>
+        <ul>
+          <li>AI literacy: mandatory, role-specific, in-flow — not classroom</li>
+          <li>AI Champions per team: peer advocates, not managers</li>
+          <li>Skills taxonomy: map current capabilities vs AI-era requirements</li>
+          <li>Learning pathways: differentiated for executives, managers, practitioners, technical</li>
+          <li>EU AI Act compliance: Article 4 literacy requirement is not optional</li>
+          <li>Skills-based career progression: AI capability as advancement criterion</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b1)">BUY — Strategic Hiring</h4>
+        <ul>
+          <li>AI Value Architect — outcomes, ethics, ROI (highest priority hire)</li>
+          <li>AI Agent Orchestrators — agentic AI management</li>
+          <li>AI Platform Engineers — product mindset, not infra ops</li>
+          <li>AI Data Stewards — data governance for AI pipelines</li>
+          <li>Skills-based hiring: specific capability clusters, not job titles</li>
+          <li>Expect 56% premium on AI-specialist salaries — budget accordingly</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b6)">BORROW — Contingent & Partner</h4>
+        <ul>
+          <li>Enabling teams for capability injection — time-boxed, exit criteria defined</li>
+          <li>IBM-style Forward Deployed Units for AI activation sprints</li>
+          <li>AI ethics and compliance specialists — project-based</li>
+          <li>Academic partnerships for research-grade AI capability</li>
+          <li>Offshore AI capability hubs — governed as insiders, not vendors</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b3)">GOVERN — Talent Risk</h4>
+        <ul>
+          <li><strong>Shadow AI:</strong> engineers using unapproved tools — channel with governance, don't ban</li>
+          <li><strong>AI anxiety:</strong> transparent communication &gt; mandate + enforce. Psychological safety for AI concerns.</li>
+          <li><strong>Trust gap:</strong> 69% of staff don't believe leaders are AI-knowledgeable — CIO must model AI fluency visibly</li>
+          <li><strong>Skill depreciation:</strong> AI skills go stale faster than traditional IT — L&D must be continuous</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Every Employee as AI Manager</div>
+    <div class="s-title">The operating model shift — redefining every role</div>
+    <div class="callout" style="background:var(--b7d);border:1px solid rgba(80,250,123,0.2)">
+      <div class="callout-head" style="color:var(--b7)">📌 The 2026 Operating Shift</div>
+      <p style="color:rgba(180,255,200,0.85)"><cite index="10-1">"As autonomous AI agents take on more coordination, follow-through, and cross-functional execution, workers at every level will be responsible for guiding, supervising, and optimising these digital coworkers."</cite> This is the most significant workforce transition since the introduction of the internet. <strong>Skills assessments are the CIO's diagnostic tool</strong> — they reveal where people need development before the deployment fails, not after.</p>
+    </div>
+    <table class="bp-table">
+      <thead><tr><th>Role layer</th><th>AI shifts the role toward</th><th>Critical new skill</th><th>CIO action</strong></th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Executive / Board</span>Strategic AI decision makers</td><td>AI risk appetite setting, AI investment governance, AI ethics accountability</td><td>AI literacy sufficient to ask the right questions — not operate the technology</td><td>Board AI literacy program. Director-level AI education investment.</td></tr>
+        <tr><td><span class="td-h">Business Leaders</span>AI use case sponsors</td><td>Outcome definition, change sponsorship, human-AI workflow design</td><td>AI business case construction and outcome measurement</td><td>Equip with outcome hypothesis frameworks. Make them accountable for AI ROI.</td></tr>
+        <tr><td><span class="td-h">Knowledge Workers</span>AI collaborators</td><td>Prompt craft, output validation, AI judgment — when to trust and when to escalate</td><td>Critical evaluation of AI outputs — not acceptance by default</td><td>In-flow AI training. AI Champions as peer support. Psychological safety to raise concerns.</td></tr>
+        <tr><td><span class="td-h">Technical Staff</span>AI builders and operators</td><td>Curator and orchestrator — less writing code, more directing AI systems</td><td>MLOps, prompt engineering, evaluation design, agentic system oversight</td><td>Structured upskilling pathway. Skills-based progression tied to AI capability depth.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     08 · RISK & REGULATORY
+═══════════════════════════════════ -->
+<div class="panel" id="p-r">
+<div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Blueprint 08</div>
+    <div class="s-title">AI Risk & Regulatory Blueprint</div>
+    <p class="s-intro"><cite index="12-1">In 2026, the pace of AI regulation will remain unpredictable and increasingly stringent. As new laws set precedent for nationwide regulatory trends, organisations will face mounting pressure to prove their AI systems are compliant, transparent, and ethical.</cite> The CIO who builds regulatory readiness into the operating model — not the compliance team's spreadsheet — will avoid enforcement and competitive disadvantage simultaneously.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Regulatory Landscape</div>
+    <div class="s-title">The 2026 global AI regulatory map — what CIOs must navigate</div>
+    <table class="bp-table">
+      <thead><tr><th>Framework</th><th>Jurisdiction</th><th>Status</th><th>CIO obligation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">EU AI Act</span>Most comprehensive AI regulation globally</td><td>European Union</td><td>Enforcing. Prohibited practices banned Feb 2025. High-risk systems deadline: Dec 2027</td><td>AI system inventory. Risk classification. Conformity assessments for high-risk. Audit trails. Fines up to €35M or 7% global turnover.</td></tr>
+        <tr><td><span class="td-h">ISO/IEC 42001</span>International AI management system standard</td><td>Global</td><td>Certifiable now. Multinational compliance "passport"</td><td>Pursue certification for multinational operations. Demonstrates governance maturity to regulators across jurisdictions.</td></tr>
+        <tr><td><span class="td-h">NIST AI RMF</span>AI Risk Management Framework</td><td>United States (voluntary, increasingly referenced)</td><td>In force. Four functions: Govern, Map, Measure, Manage</td><td>Adopt as internal risk management structure. Pairs with ISO 42001 for US operations.</td></tr>
+        <tr><td><span class="td-h">Colorado AI Act</span>First US state AI law for consequential decisions</td><td>United States — Colorado (precedent-setting)</td><td>Effective 2026. Disclosure and impact assessment for high-risk AI</td><td>If operating in Colorado or serving Colorado residents: document governance, bias controls, audit-ready decision logs.</td></tr>
+        <tr><td><span class="td-h">Australia AI Governance</span>Voluntary framework — mandatory elements emerging</td><td>Australia</td><td>Voluntary principles. Privacy Act reform in progress. Sector-specific rules (finance, health) tightening</td><td>Apply voluntary principles now. Privacy Act reform will tighten AI data use obligations. APRA regulated entities: AI in credit/insurance decisions under scrutiny.</td></tr>
+        <tr><td><span class="td-h">EU AI Liability Directive</span>Civil liability for AI-caused harm</td><td>European Union</td><td>In development — watch for 2026–27 enactment</td><td>Ensure AI systems can produce audit trails sufficient to defend against civil claims.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Risk Categories</div>
+    <div class="s-title">Six AI risk categories the CIO must own</div>
+    <div class="g2">
+      <div class="card" style="border-left:3px solid var(--b3)">
+        <div class="card-icon">⚖️</div>
+        <h3>Regulatory & Legal Risk</h3>
+        <p>Exposure to fines, enforcement actions, and civil liability from non-compliant AI deployment.</p>
+        <ul>
+          <li>EU AI Act: up to €35M or 7% global turnover for highest violations</li>
+          <li>AI Washing: regulatory and reputational risk for overstating AI capabilities</li>
+          <li>Employment law: AI in hiring/performance decisions — anti-discrimination exposure</li>
+          <li>Mitigation: regulatory horizon scanning + legal in AGO cross-functional team</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b5)">
+        <div class="card-icon">📊</div>
+        <h3>Model Risk</h3>
+        <p>Risk that AI models produce incorrect, biased, or harmful outputs — silently and at scale.</p>
+        <ul>
+          <li>Hallucination at scale: incorrect outputs in customer-facing systems</li>
+          <li>Model drift: silent performance degradation as data distributions shift</li>
+          <li>Bias amplification: training data prejudices reflected in production decisions</li>
+          <li>Mitigation: continuous monitoring, evaluation sets, drift detection, bias audits</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b1)">
+        <div class="card-icon">🔒</div>
+        <h3>Data & Privacy Risk</h3>
+        <p>AI creates risk in motion — data reused for new purposes, sensitive attributes inferred from harmless inputs, decisions made at machine speed without human review.</p>
+        <ul>
+          <li>Data leakage: employees sharing proprietary data with third-party AI services</li>
+          <li>Purpose limitation: AI using data beyond its original consent scope</li>
+          <li>Inference risk: AI inferring sensitive attributes (health, politics) from benign data</li>
+          <li>Mitigation: data classification + AI data handling policy + access controls</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b6)">
+        <div class="card-icon">🤖</div>
+        <h3>Agentic AI Risk</h3>
+        <p>Autonomous agents that act — not just output — create risk categories that traditional IT governance wasn't designed to address.</p>
+        <ul>
+          <li>Irreversible actions: agents that delete, transact, or communicate without human review</li>
+          <li>Scope creep: agents pursuing goals in unexpected ways</li>
+          <li>Cross-jurisdictional action: agents that act across regulatory boundaries instantaneously</li>
+          <li>Mitigation: graduated autonomy framework, explicit human-in-loop, action logging</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b4)">
+        <div class="card-icon">👥</div>
+        <h3>Third-Party & Vendor Risk</h3>
+        <p>AI risk doesn't stop at the organisational boundary. Vendor AI used internally carries the same obligations as internally-built AI.</p>
+        <ul>
+          <li>Model changes outside your control: vendor updates can silently change behaviour</li>
+          <li>Data handling: what happens to data submitted to third-party AI APIs?</li>
+          <li>Vendor lock-in: architecture dependence on a single AI provider</li>
+          <li>Mitigation: AI vendor due diligence standard + contractual data handling terms</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b2)">
+        <div class="card-icon">🎭</div>
+        <h3>Reputational Risk</h3>
+        <p>AI failures that become public — biased outputs, harmful decisions, privacy breaches — carry reputational consequences that exceed the direct cost of the incident.</p>
+        <ul>
+          <li>AI washing: overclaiming AI capabilities triggers regulatory and media scrutiny</li>
+          <li>Algorithmic discrimination: visible cases destroy customer and employee trust</li>
+          <li>Board credibility: AI failures that surface during board reviews, not compliance audits</li>
+          <li>Mitigation: proactive transparency, ethics-in-delivery, rapid incident response</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Regulatory Readiness Checklist</div>
+    <div class="s-title">Twelve actions before the regulator arrives</div>
+    <div class="checklist">
+      <div class="cl-item"><input type="checkbox" id="r1"><label for="r1"><strong>AI system inventory complete</strong>Every AI system deployed across the organisation — including vendor-embedded and business-unit-initiated — catalogued with risk tier, data inputs, decision type, and owner. No blind spots.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r2"><label for="r2"><strong>Regulatory exposure mapped by jurisdiction</strong>For every jurisdiction where you operate or serve customers — which AI regulations apply? EU AI Act extraterritorial scope is broad. Map this before a regulator maps it for you.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r3"><label for="r3"><strong>High-risk AI systems identified and compliance path confirmed</strong>EU AI Act Annex III high-risk categories include employment, biometrics, and critical infrastructure. December 2027 is the deadline — but preparation must begin now.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r4"><label for="r4"><strong>Audit trails operational for Tier 1 and Tier 2 systems</strong>Can you trace what data entered the system, what decision was made, why, and who was accountable? If not, you cannot defend against a regulatory inquiry or civil claim.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r5"><label for="r5"><strong>AI literacy program running and documented</strong>EU AI Act Article 4 mandates AI literacy for all individuals in the AI value chain — not just technical staff. Documentation of completion is required evidence of compliance.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r6"><label for="r6"><strong>Bias assessment process embedded in AI deployment lifecycle</strong>Not a one-time audit — a continuous process. Bias detection metrics, disparate impact analysis, and remediation process documented and operating.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r7"><label for="r7"><strong>AI incident response playbook documented and tested</strong>EU AI Act requires reporting of serious incidents involving high-risk AI systems. Your playbook must include incident identification criteria, investigation process, regulatory notification workflow, and remediation steps.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r8"><label for="r8"><strong>Vendor AI due diligence standard in place</strong>Every AI vendor contract reviewed for data handling terms, model change notification, and liability allocation. Vendor risk is inherent risk — you cannot outsource accountability to a vendor agreement.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r9"><label for="r9"><strong>ISO/IEC 42001 gap assessment completed</strong>The certifiable global standard for AI management systems. Gap assessment tells you how far from certification you are and what the priority remediation actions are.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r10"><label for="r10"><strong>Board AI risk reporting cadence established</strong>Quarterly minimum. Risk posture, incident trend, regulatory development, portfolio coverage. The board cannot govern what it cannot see.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r11"><label for="r11"><strong>Privacy Act obligations mapped to AI data flows</strong>AI creates new privacy risk categories — inference, purpose limitation, automated decision-making. Privacy law and AI regulation are converging. Map AI data flows against privacy obligations explicitly.</label></div>
+      <div class="cl-item"><input type="checkbox" id="r12"><label for="r12"><strong>Regulatory horizon scanning embedded in AGO cadence</strong>AI regulation is moving faster than any prior technology regulation. A quarterly regulatory scan — tracked by the AGO, briefed to Legal, escalated to Board where material — is the minimum required practice.</label></div>
+    </div>
+
+    <div class="callout" style="background:var(--b8d);border:1px solid rgba(139,233,253,0.2)">
+      <div class="callout-head" style="color:var(--b8)">🏆 CIO Authority Point</div>
+      <p style="color:rgba(180,240,255,0.85)">The regulatory question boards are beginning to ask is not "are we compliant?" but "can we prove it?" An AI governance program that produces audit-ready evidence — system inventory, risk assessments, bias audits, incident logs, literacy records — is worth more than a policy document and an ethics committee. <strong>Build the evidence infrastructure first. The policies follow from it, not the other way around.</strong></p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div><strong>CIO AI Blueprint Wiki · 2026</strong> — Strategy · Governance · Assurance · Implementation · Operating Model · Investment · Talent · Risk & Regulatory</div>
+  <div>Sources: Forrester 2026 · IDC · Gartner · EU AI Act · ISO/IEC 42001 · NIST AI RMF · Deloitte · PwC · Diligent Institute · StackAI · Ethyca · Elementum AI</div>
+</div>
+
+<script>
+const btns = document.querySelectorAll('.nav-btn');
+const panels = document.querySelectorAll('.panel');
+btns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.p;
+    btns.forEach(b => b.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p-' + t)?.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+  const k = 'cio-' + cb.id;
+  if(localStorage.getItem(k)==='true') cb.checked = true;
+  cb.addEventListener('change', () => localStorage.setItem(k, cb.checked));
+});
+</script>
+</body>
+</html>
